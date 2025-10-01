@@ -36,7 +36,7 @@ class _HomePageState extends State<HomePage> {
       required String harga,
       required String tanggal}) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 15), // biar ada jarak antar kartu
+      margin: const EdgeInsets.only(bottom: 15), // jarak antar kartu
       height: 135,
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
@@ -126,24 +126,23 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       backgroundColor: Colors.grey[200],
       appBar: AppBar(
-  backgroundColor: Colors.white,
-  automaticallyImplyLeading: false,
-  leading: IconButton(
-    icon: const Icon(Icons.arrow_back, color: Colors.black),
-    onPressed: () {
-      Navigator.pop(context); // kembali ke halaman sebelumnya
-    },
-  ),
-  title: Text(
-    "Ticket App",
-    style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
-  ),
-  centerTitle: true,
-),
-
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () {
+            Navigator.pop(context); // kembali ke halaman sebelumnya
+          },
+        ),
+        title: Text(
+          "Ticket App",
+          style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
-        child: Column(
+        child: ListView(   // Ganti Column -> ListView
           children: [
             tiketCard(
               context,
